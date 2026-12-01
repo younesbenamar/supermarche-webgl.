@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Supermarché WebGL — Three.js</title>
+  </head>
+  <body>
+    <!-- Le canvas sur lequel WebGL dessine la scène 3D -->
+    <canvas id="scene"></canvas>
+
+    <!-- ===== HUD (interface 2D en HTML/CSS par-dessus le canvas) ===== -->
+    <div id="crosshair"></div>
+    <div id="tooltip" class="hidden"></div>
+    <div id="prompt" class="hidden"></div>
+    <div id="toasts"></div>
+
+    <!-- Panneau du caddie (liste des articles + total en temps réel) -->
+    <aside id="cart-panel">
+      <header>
+        <h2>🛒 Mon caddie</h2>
+        <span id="cart-count">0 article</span>
+      </header>
+      <ul id="cart-list"></ul>
+      <p id="cart-empty">Votre caddie est vide.<br />Visez un produit et cliquez pour l'ajouter.</p>
+      <footer>
+        <div class="total">
+          <span>Total</span>
+          <strong id="cart-total">0,00 DH</strong>
+        </div>
+        <button id="btn-clear" class="btn btn-ghost">Vider le caddie</button>
+        <p class="hint">Échap : gérer le caddie à la souris · R : retirer le dernier article</p>
+      </footer>
+    </aside>
+
+    <!-- Écran d'accueil / pause -->
+    <div id="overlay">
+      <div class="card">
+        <h1>Supermarché <span>WebGL</span></h1>
+        <p class="subtitle" id="overlay-subtitle">
+          Promenez-vous dans les rayons, remplissez votre caddie et passez en caisse.
+        </p>
+        <table class="controls">
+          <tr><td><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>W</kbd><kbd>A</kbd> / flèches</td><td>Se déplacer</td></tr>
+          <tr><td><kbd>Souris</kbd></td><td>Regarder autour</td></tr>
+          <tr><td><kbd>Maj</kbd></td><td>Courir</td></tr>
+          <tr><td><kbd>Clic gauche</kbd></td><td>Prendre le produit visé</td></tr>
+          <tr><td><kbd>R</kbd></td><td>Reposer le dernier article</td></tr>
+          <tr><td><kbd>E</kbd></td><td>Payer (près de la caisse)</td></tr>
+          <tr><td><kbd>C</kbd></td><td>Afficher / masquer le caddie 3D</td></tr>
+          <tr><td><kbd>Échap</kbd></td><td>Pause / libérer la souris</td></tr>
+        </table>
+        <button id="btn-start" class="btn btn-primary">Entrer dans le magasin</button>
+        <p class="error hidden" id="overlay-error">Le navigateur a refusé de capturer la souris, réessayez dans une seconde.</p>
+      </div>
+    </div>
+
+    <!-- Ticket de caisse -->
+    <div id="receipt" class="hidden">
+      <div class="ticket">
+        <h2>SUPERMARCHÉ WEBGL</h2>
+        <p class="ticket-meta" id="ticket-meta"></p>
+        <ul id="ticket-lines"></ul>
+        <div class="ticket-total"><span>TOTAL</span><strong id="ticket-total"></strong></div>
+        <p class="ticket-thanks hidden" id="ticket-thanks">✅ Paiement accepté — merci de votre visite !</p>
+        <div class="ticket-actions">
+          <button id="btn-cancel" class="btn btn-ghost">Continuer mes courses</button>
+          <button id="btn-pay" class="btn btn-primary">Payer</button>
+          <button id="btn-done" class="btn btn-primary hidden">Nouvelle visite</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
